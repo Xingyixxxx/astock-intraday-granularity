@@ -1,0 +1,10 @@
+# round 3: strict test folds F24-F26, recipe frozen on dev (EMA 0.995, no market features, IC loss), 3 seeds
+--exp i5 --name i5_nom --folds F24 F25 F26 --allow-test --seeds 0 --set train.ema=0.995 data.drop_features=[m_]
+--exp i5 --name i5_nom --folds F24 F25 F26 --allow-test --seeds 1 --set train.ema=0.995 data.drop_features=[m_]
+--exp i5 --name i5_nom --folds F24 F25 F26 --allow-test --seeds 2 --set train.ema=0.995 data.drop_features=[m_]
+--exp d_only --name d_only_nom --folds F24 F25 F26 --allow-test --seeds 0 --set train.ema=0.995 data.drop_features=[m_]
+--exp d_only --name d_only_nom --folds F24 F25 F26 --allow-test --seeds 1 --set train.ema=0.995 data.drop_features=[m_]
+--exp d_only --name d_only_nom --folds F24 F25 F26 --allow-test --seeds 2 --set train.ema=0.995 data.drop_features=[m_]
+--exp i1_patch --name i1p_nom --folds F24 F25 F26 --allow-test --seeds 0 --set train.ema=0.995 data.drop_features=[m_]
+--exp i1_patch --name i1p_nom --folds F24 F25 F26 --allow-test --seeds 1 --set train.ema=0.995 data.drop_features=[m_]
+--exp i1_patch --name i1p_nom --folds F24 F25 F26 --allow-test --seeds 2 --set train.ema=0.995 data.drop_features=[m_]

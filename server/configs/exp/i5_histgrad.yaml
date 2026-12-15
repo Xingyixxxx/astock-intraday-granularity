@@ -1,0 +1,3 @@
+# ablation of the training scheme: backprop through all 20 days of intraday embeddings (exact, ~20x intraday cost)
+inherit: i5.yaml
+train: {hist_grad: true}

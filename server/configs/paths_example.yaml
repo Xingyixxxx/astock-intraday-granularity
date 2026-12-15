@@ -1,0 +1,9 @@
+# Paths for another machine. Copy to configs/paths_<machine>.yaml, edit, then before every command:
+#   export ASTOCK_PATHS=configs/paths_<machine>.yaml
+# Keys override `paths:` in base.yaml; bar_cache overrides data.bar_cache.
+data_root: /data/astock_v2_data        # Quark folder 1: meta/ daily/ bars_5m/ bars_1m/
+tick_src_root: /data/tick_clean_out    # cleaned tick parquet YYYY/YYYYMMDD.parquet
+tick_root: /data/tick_compact          # written by: python -m astock2.tick_prep convert
+runs_root: /data/runs                  # unpack results_<exp>.tar.xz in /data -> /data/runs/<exp>/...
+export_root: /data/exports             # results_exports.tar.xz -> /data/exports/
+bar_cache: /dev/shm/astock_bars        # python -m astock2.barcache (1m 36 GB + 5m 7 GB); low RAM: a dir on an SSD

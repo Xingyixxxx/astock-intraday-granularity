@@ -1,0 +1,3 @@
+# X2: I1-patch, bidirectional intraday attention + attention pooling
+inherit: i1_patch.yaml
+model: {intra: {causal: false, pool: attn}}

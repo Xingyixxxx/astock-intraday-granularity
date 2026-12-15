@@ -1,0 +1,3 @@
+# X4: ticks without order-level information (cumulative aggressive/passive order amounts, first-fill flags)
+inherit: tick.yaml
+model: {tick: {drop_features: [order]}}

@@ -1,0 +1,7 @@
+# round 1 (fp32 head), 1-minute models, 3 seeds; i1_tok uses chunked gradient caching to fit 3 runs on 32 GB
+--exp i1_patch --seeds 0
+--exp i1_patch --seeds 1
+--exp i1_patch --seeds 2
+--exp i1_tok --seeds 0 --set train.grad_chunk=200000 train.infer_chunk=600000
+--exp i1_tok --seeds 1 --set train.grad_chunk=200000 train.infer_chunk=600000
+--exp i1_tok --seeds 2 --set train.grad_chunk=200000 train.infer_chunk=600000

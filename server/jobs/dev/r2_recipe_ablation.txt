@@ -1,0 +1,78 @@
+# Round 2 (dev folds F21-F23, 3 seeds): recipe ablation on 5m (i5) and daily-only (d_only) models.
+# De-duplicated union of the original queue files r2, r2b ... r2g (each re-listed unfinished runs of the
+# previous one); for every (run name, seed) the LAST version of the command is kept (e.g. nomreg after the
+# lr parse fix). Run: bash scripts/launch.sh r2 bash scripts/pqueue.sh 3 jobs/dev/r2_recipe_ablation.txt
+# Chosen recipe: *_nom = IC loss + EMA 0.995 + drop the 19 market-level features (m_*).
+
+--exp i5 --name i5_nod --seeds 0 --set model.cross.use_daily=false train.ema=0.995
+--exp i5 --name i5_nod --seeds 1 --set model.cross.use_daily=false train.ema=0.995
+--exp i5 --name i5_nod --seeds 2 --set model.cross.use_daily=false train.ema=0.995
+--exp d_only --name d_only_ema --seeds 0 --set train.ema=0.995
+--exp d_only --name d_only_ema --seeds 1 --set train.ema=0.995
+--exp d_only --name d_only_ema --seeds 2 --set train.ema=0.995
+--exp i5 --name i5_ema --seeds 0 --set train.ema=0.995
+--exp i5 --name i5_ema --seeds 1 --set train.ema=0.995
+--exp i5 --name i5_ema --seeds 2 --set train.ema=0.995
+--exp d_only --name d_only_skip --seeds 0 --set train.ema=0.995 model.cross.linear_skip=true
+--exp d_only --name d_only_skip --seeds 1 --set train.ema=0.995 model.cross.linear_skip=true
+--exp d_only --name d_only_skip --seeds 2 --set train.ema=0.995 model.cross.linear_skip=true
+--exp i5 --name i5_skip --seeds 0 --set train.ema=0.995 model.cross.linear_skip=true
+--exp i5 --name i5_skip --seeds 1 --set train.ema=0.995 model.cross.linear_skip=true
+--exp i5 --name i5_skip --seeds 2 --set train.ema=0.995 model.cross.linear_skip=true
+--exp d_only --name d_only_reg --seeds 0 --set train.ema=0.995 train.lr=5e-4 model.cross.dropout=0.2 train.weight_decay=0.1
+--exp d_only --name d_only_reg --seeds 1 --set train.ema=0.995 train.lr=5e-4 model.cross.dropout=0.2 train.weight_decay=0.1
+--exp d_only --name d_only_reg --seeds 2 --set train.ema=0.995 train.lr=5e-4 model.cross.dropout=0.2 train.weight_decay=0.1
+--exp i5 --name i5_reg --seeds 0 --set train.ema=0.995 train.lr=5e-4 model.cross.dropout=0.2 train.weight_decay=0.1
+--exp i5 --name i5_reg --seeds 1 --set train.ema=0.995 train.lr=5e-4 model.cross.dropout=0.2 train.weight_decay=0.1
+--exp i5 --name i5_reg --seeds 2 --set train.ema=0.995 train.lr=5e-4 model.cross.dropout=0.2 train.weight_decay=0.1
+--exp i5 --name i5_dual --seeds 0 --set train.ema=0.995 model.cross.fusion=dual
+--exp i5 --name i5_dual --seeds 1 --set train.ema=0.995 model.cross.fusion=dual
+--exp i5 --name i5_dual --seeds 2 --set train.ema=0.995 model.cross.fusion=dual
+--exp i1_patch --seeds 0
+--exp i1_patch --seeds 1
+--exp i1_patch --seeds 2
+--exp i1_tok --seeds 0 --set train.grad_chunk=200000 train.infer_chunk=600000
+--exp i1_tok --seeds 1 --set train.grad_chunk=200000 train.infer_chunk=600000
+--exp i1_tok --seeds 2 --set train.grad_chunk=200000 train.infer_chunk=600000
+--exp i5 --name i5_list --seeds 0 --set train.ema=0.995 train.loss=ic_list
+--exp i5 --name i5_list --seeds 1 --set train.ema=0.995 train.loss=ic_list
+--exp i5 --name i5_list --seeds 2 --set train.ema=0.995 train.loss=ic_list
+--exp d_only --name d_only_list --seeds 0 --set train.ema=0.995 train.loss=ic_list
+--exp d_only --name d_only_list --seeds 1 --set train.ema=0.995 train.loss=ic_list
+--exp d_only --name d_only_list --seeds 2 --set train.ema=0.995 train.loss=ic_list
+--exp i5 --name i5_nom --seeds 0 --set train.ema=0.995 data.drop_features=[m_]
+--exp i5 --name i5_nom --seeds 1 --set train.ema=0.995 data.drop_features=[m_]
+--exp i5 --name i5_nom --seeds 2 --set train.ema=0.995 data.drop_features=[m_]
+--exp d_only --name d_only_nom --seeds 0 --set train.ema=0.995 data.drop_features=[m_]
+--exp d_only --name d_only_nom --seeds 1 --set train.ema=0.995 data.drop_features=[m_]
+--exp d_only --name d_only_nom --seeds 2 --set train.ema=0.995 data.drop_features=[m_]
+--exp i5 --name i5_port --seeds 0 --set train.ema=0.995 train.loss=ic_port
+--exp i5 --name i5_port --seeds 1 --set train.ema=0.995 train.loss=ic_port
+--exp i5 --name i5_port --seeds 2 --set train.ema=0.995 train.loss=ic_port
+--exp d_only --name d_only_port --seeds 0 --set train.ema=0.995 train.loss=ic_port
+--exp d_only --name d_only_port --seeds 1 --set train.ema=0.995 train.loss=ic_port
+--exp d_only --name d_only_port --seeds 2 --set train.ema=0.995 train.loss=ic_port
+--exp i5 --name i5_nomport --seeds 0 --set train.ema=0.995 data.drop_features=[m_] train.loss=ic_port
+--exp i5 --name i5_nomport --seeds 1 --set train.ema=0.995 data.drop_features=[m_] train.loss=ic_port
+--exp i5 --name i5_nomport --seeds 2 --set train.ema=0.995 data.drop_features=[m_] train.loss=ic_port
+--exp d_only --name d_only_nomport --seeds 0 --set train.ema=0.995 data.drop_features=[m_] train.loss=ic_port
+--exp d_only --name d_only_nomport --seeds 1 --set train.ema=0.995 data.drop_features=[m_] train.loss=ic_port
+--exp d_only --name d_only_nomport --seeds 2 --set train.ema=0.995 data.drop_features=[m_] train.loss=ic_port
+--exp i5 --name i5_nomdual --seeds 0 --set train.ema=0.995 data.drop_features=[m_] model.cross.fusion=dual
+--exp i5 --name i5_nomdual --seeds 1 --set train.ema=0.995 data.drop_features=[m_] model.cross.fusion=dual
+--exp i5 --name i5_nomdual --seeds 2 --set train.ema=0.995 data.drop_features=[m_] model.cross.fusion=dual
+--exp i5 --name i5_nomreg --seeds 0 --set train.ema=0.995 data.drop_features=[m_] train.lr=5e-4 model.cross.dropout=0.2 train.weight_decay=0.1
+--exp i5 --name i5_nomreg --seeds 1 --set train.ema=0.995 data.drop_features=[m_] train.lr=5e-4 model.cross.dropout=0.2 train.weight_decay=0.1
+--exp i5 --name i5_nomreg --seeds 2 --set train.ema=0.995 data.drop_features=[m_] train.lr=5e-4 model.cross.dropout=0.2 train.weight_decay=0.1
+--exp i5 --name i5_nomtop --seeds 0 --set train.ema=0.995 data.drop_features=[m_] train.loss=ic_top
+--exp i5 --name i5_nomtop --seeds 1 --set train.ema=0.995 data.drop_features=[m_] train.loss=ic_top
+--exp i5 --name i5_nomtop --seeds 2 --set train.ema=0.995 data.drop_features=[m_] train.loss=ic_top
+--exp d_only --name d_only_nomtop --seeds 0 --set train.ema=0.995 data.drop_features=[m_] train.loss=ic_top
+--exp d_only --name d_only_nomtop --seeds 1 --set train.ema=0.995 data.drop_features=[m_] train.loss=ic_top
+--exp d_only --name d_only_nomtop --seeds 2 --set train.ema=0.995 data.drop_features=[m_] train.loss=ic_top
+--exp i1_patch --name i1p_nom --seeds 0 --set train.ema=0.995 data.drop_features=[m_]
+--exp i1_patch --name i1p_nom --seeds 1 --set train.ema=0.995 data.drop_features=[m_]
+--exp i1_patch --name i1p_nom --seeds 2 --set train.ema=0.995 data.drop_features=[m_]
+--exp i1_tok --name i1t_nom --seeds 0 --set train.ema=0.995 data.drop_features=[m_] train.grad_chunk=200000 train.infer_chunk=600000
+--exp i1_tok --name i1t_nom --seeds 1 --set train.ema=0.995 data.drop_features=[m_] train.grad_chunk=200000 train.infer_chunk=600000
+--exp i1_tok --name i1t_nom --seeds 2 --set train.ema=0.995 data.drop_features=[m_] train.grad_chunk=200000 train.infer_chunk=600000

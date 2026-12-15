@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[oc]
+.venv/
+.ruff_cache/
+.pytest_cache/
+*.egg-info
+.DS_Store
+
+# data, model outputs and archives never go into git (see data/README.md for how to obtain them)
+data/*
+!data/README.md
+*.parquet
+*.npz
+*.npy
+*.pt
+*.tar.gz
+*.tar.xz
+server/logs/
+runs/
+exports/
+
+# machine-local configs (SSH hosts, private paths)
+.codex/
+server/configs/paths_*.yaml
+!server/configs/paths_example.yaml

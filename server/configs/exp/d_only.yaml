@@ -1,0 +1,3 @@
+# B3: daily features only (no intraday input) — the "no intraday" baseline for every comparison
+inherit: ../base.yaml
+data: {intraday: none}

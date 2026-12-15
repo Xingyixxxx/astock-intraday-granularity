@@ -1,0 +1,5 @@
+# Ridge / LightGBM baselines on the dev folds (CPU); ridge_di builds the intraday factor cache first
+baselines --model ridge --features d
+baselines --model ridge --features di
+baselines --model lgb --features di
+baselines --model lgb --features d

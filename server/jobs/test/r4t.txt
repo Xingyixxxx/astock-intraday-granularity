@@ -1,0 +1,16 @@
+# v1 architectures in v2, strict test F24-F26 only (dev dropped by the user), 3 seeds
+--exp i5 --name h_ct --folds F24 F25 F26 --allow-test --seeds 0 --set train.ema=0.995 data.drop_features=[m_] model.intra.arch=cnn
+--exp i5 --name h_tt --folds F24 F25 F26 --allow-test --seeds 0 --set train.ema=0.995 data.drop_features=[m_] model.intra.arch=tcn
+--exp i5 --name h_cg --folds F24 F25 F26 --allow-test --seeds 0 --set train.ema=0.995 data.drop_features=[m_] model.intra.arch=cnn model.cross.arch=gru
+--exp i5 --name h_tg --folds F24 F25 F26 --allow-test --seeds 0 --set train.ema=0.995 data.drop_features=[m_] model.intra.arch=tcn model.cross.arch=gru
+--exp d_only --name d_gru --folds F24 F25 F26 --allow-test --seeds 0 --set train.ema=0.995 data.drop_features=[m_] model.cross.arch=gru
+--exp i5 --name h_ct --folds F24 F25 F26 --allow-test --seeds 1 --set train.ema=0.995 data.drop_features=[m_] model.intra.arch=cnn
+--exp i5 --name h_tt --folds F24 F25 F26 --allow-test --seeds 1 --set train.ema=0.995 data.drop_features=[m_] model.intra.arch=tcn
+--exp i5 --name h_cg --folds F24 F25 F26 --allow-test --seeds 1 --set train.ema=0.995 data.drop_features=[m_] model.intra.arch=cnn model.cross.arch=gru
+--exp i5 --name h_tg --folds F24 F25 F26 --allow-test --seeds 1 --set train.ema=0.995 data.drop_features=[m_] model.intra.arch=tcn model.cross.arch=gru
+--exp d_only --name d_gru --folds F24 F25 F26 --allow-test --seeds 1 --set train.ema=0.995 data.drop_features=[m_] model.cross.arch=gru
+--exp i5 --name h_ct --folds F24 F25 F26 --allow-test --seeds 2 --set train.ema=0.995 data.drop_features=[m_] model.intra.arch=cnn
+--exp i5 --name h_tt --folds F24 F25 F26 --allow-test --seeds 2 --set train.ema=0.995 data.drop_features=[m_] model.intra.arch=tcn
+--exp i5 --name h_cg --folds F24 F25 F26 --allow-test --seeds 2 --set train.ema=0.995 data.drop_features=[m_] model.intra.arch=cnn model.cross.arch=gru
+--exp i5 --name h_tg --folds F24 F25 F26 --allow-test --seeds 2 --set train.ema=0.995 data.drop_features=[m_] model.intra.arch=tcn model.cross.arch=gru
+--exp d_only --name d_gru --folds F24 F25 F26 --allow-test --seeds 2 --set train.ema=0.995 data.drop_features=[m_] model.cross.arch=gru

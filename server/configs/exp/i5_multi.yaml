@@ -1,0 +1,3 @@
+# one model, two heads (5d primary + 20d); purge uses the 20-day label end
+inherit: i5.yaml
+data: {targets: [y_cs_5, y_cs_20], target_weights: [1.0, 0.5]}

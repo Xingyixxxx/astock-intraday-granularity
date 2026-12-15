@@ -1,0 +1,5 @@
+# baselines on the strict-test folds (params fixed on dev)
+baselines --model ridge --features d --folds F24 F25 F26 --allow-test --threads 8
+baselines --model ridge --features di --folds F24 F25 F26 --allow-test --threads 8
+baselines --model lgb --features di --folds F24 F25 F26 --allow-test --threads 8
+baselines --model lgb --features d --folds F24 F25 F26 --allow-test --threads 8

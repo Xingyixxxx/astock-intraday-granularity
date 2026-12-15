@@ -1,0 +1,4 @@
+# round 5: 1m token model on the strict test folds, 3 seeds
+--exp i1_tok --name i1t_nom --folds F24 F25 F26 --allow-test --seeds 0 --set train.ema=0.995 data.drop_features=[m_] train.grad_chunk=200000 train.infer_chunk=600000
+--exp i1_tok --name i1t_nom --folds F24 F25 F26 --allow-test --seeds 1 --set train.ema=0.995 data.drop_features=[m_] train.grad_chunk=200000 train.infer_chunk=600000
+--exp i1_tok --name i1t_nom --folds F24 F25 F26 --allow-test --seeds 2 --set train.ema=0.995 data.drop_features=[m_] train.grad_chunk=200000 train.infer_chunk=600000

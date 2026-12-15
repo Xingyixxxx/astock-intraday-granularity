@@ -1,0 +1,3 @@
+# X5: block-local causal attention (64 trades) instead of the dilated causal conv along the trade stream
+inherit: tick.yaml
+model: {tick: {mixer: attn}}

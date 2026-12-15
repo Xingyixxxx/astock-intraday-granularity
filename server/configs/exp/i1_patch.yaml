@@ -1,0 +1,4 @@
+# E2: 1-minute bars, 5 bars per token -> 49 tokens (same token grid as I5; tests whether 1m detail adds information)
+inherit: ../base.yaml
+data: {intraday: bar1}
+model: {intra: {kind: patch}}

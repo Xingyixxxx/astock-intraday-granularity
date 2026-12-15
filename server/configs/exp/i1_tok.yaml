@@ -1,0 +1,4 @@
+# E3: 1-minute bars, one token per minute -> 241 tokens (same grid as the tick model)
+inherit: ../base.yaml
+data: {intraday: bar1}
+model: {intra: {kind: tok}}

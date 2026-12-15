@@ -1,0 +1,3 @@
+# 20-day horizon: t+1 open -> t+20 close, rank-gauss target
+inherit: i5.yaml
+data: {targets: [y_cs_20]}
